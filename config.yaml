@@ -1,0 +1,42 @@
+feeds:
+  - url: "https://feeds.arstechnica.com/arstechnica/index"
+    name: "Ars Technica"
+    category: "tech"
+  - url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml"
+    name: "NYT World"
+    category: "world"
+  - url: "https://hnrss.org/frontpage"
+    name: "Hacker News"
+    category: "tech"
+
+preferences:
+  topics_boost:
+    - "artificial intelligence"
+    - "climate policy"
+    - "software engineering"
+  topics_suppress:
+    - "celebrity gossip"
+    - "sports scores"
+  source_trust:
+    "Ars Technica": "high"
+    "NYT World": "high"
+    "Hacker News": "medium"
+
+scoring:
+  weights:
+    relevance: 0.4
+    quality: 0.4
+    source_trust: 0.2
+  use_llm: false
+
+llm:
+  provider: "claude"
+  model: "claude-sonnet-4-20250514"
+
+digest:
+  daily_limit: 15
+  generation_time: "06:00"
+
+server:
+  host: "0.0.0.0"
+  port: 8000
