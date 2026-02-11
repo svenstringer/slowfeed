@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -29,8 +30,11 @@ def find_config_path() -> Path:
     ]
     for p in candidates:
         if p.exists():
+            logger.info("Found config at %s", p.resolve())
             return p
-    raise FileNotFoundError("config.yaml not found")
+    raise FileNotFoundError(
+        f"config.yaml not found; searched {[str(c.resolve()) for c in candidates]}"
+    )
 
 
 def find_templates_dir() -> str:
@@ -42,11 +46,18 @@ def find_templates_dir() -> str:
     ]
     for p in candidates:
         if p.is_dir():
+            logger.info("Found templates at %s", p.resolve())
             return str(p)
-    raise FileNotFoundError("templates directory not found")
+    raise FileNotFoundError(
+        f"templates directory not found; searched {[str(c.resolve()) for c in candidates]}"
+    )
 
 
-config = load_config(find_config_path())
+try:
+    config = load_config(find_config_path())
+except Exception:
+    logger.exception("Failed to load configuration")
+    sys.exit(1)
 
 
 @asynccontextmanager
